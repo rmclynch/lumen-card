@@ -11,7 +11,7 @@
  * in a panel view.
  */
 
-const LUMEN_VERSION = '0.7.1-beta.1';
+const LUMEN_VERSION = '0.7.1-beta.2';
 
 const LUMEN_STYLE = `
 :host{display:block;height:100%;--lumen-font:Inter,'Segoe UI',Roboto,system-ui,sans-serif;--lumen-head:'Space Grotesk',Inter,'Segoe UI',system-ui,sans-serif}
@@ -39,7 +39,7 @@ const LUMEN_STYLE = `
 .calm .fxs *,.calm .badge svg{animation:none !important}
 .calm .fxp{display:none}
 .glass{-webkit-backdrop-filter:blur(14px) saturate(1.15);backdrop-filter:blur(14px) saturate(1.15)}
-.topr{display:flex;align-items:center;gap:10px}
+.topr{display:flex;align-items:center;gap:10px;min-width:0;flex:0 1 auto}
 .setbtn{width:40px;height:40px;border-radius:999px;border:0;background:transparent;color:rgba(244,241,255,0.55);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
 .setbtn svg{width:20px;height:20px}
 .setbtn:hover,.setbtn:focus-visible{color:#f4f1ff;background:rgba(255,255,255,0.1)}
@@ -63,11 +63,15 @@ const LUMEN_STYLE = `
 .help td.n{color:#a9a3c6}
 .help th.cur,.help td.cur{background:rgba(255,210,154,0.1)}
 .top{position:absolute;left:24px;right:24px;top:20px;display:flex;justify-content:space-between;align-items:center;gap:12px;z-index:5}
-.brand{display:flex;align-items:baseline;gap:14px;padding:10px 22px;border-radius:999px;background:rgba(12,14,38,0.68)}
+.brand{display:flex;align-items:baseline;gap:14px;flex:none;padding:10px 22px;border-radius:999px;background:rgba(12,14,38,0.68)}
 .brand b{font-family:var(--lumen-head);font-size:24px;font-weight:700;letter-spacing:.5px}
-.brand span{font-size:14px;color:#d6d2ea}
+.brand b{flex:none}
+.brand span{font-size:14px;color:#d6d2ea;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .wx{display:flex;align-items:center;gap:10px;padding:9px 18px;border-radius:999px;background:rgba(12,14,38,0.68);font-size:14px;font-weight:600}
-.wx .t{font-family:var(--lumen-head);font-size:18px;color:#ffd29a}
+.wx .t{font-family:var(--lumen-head);font-size:18px;color:#ffd29a;flex:none}
+.wx{min-width:0;flex:0 3 auto}
+.wx .wl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.topr .setbtn{flex:none}
 .stagewrap{position:absolute;left:112px;right:104px;top:80px;bottom:16px;display:flex;flex-direction:column;gap:12px;z-index:2}
 .card{position:relative;flex:1 1 auto;min-height:0;border-radius:28px;background:rgba(14,16,40,0.72);border:1px solid rgba(255,255,255,0.18);-webkit-backdrop-filter:blur(14px) saturate(1.15);backdrop-filter:blur(14px) saturate(1.15);padding:16px 22px 12px;display:flex;flex-direction:column}
 .cardhead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
@@ -1011,7 +1015,7 @@ class LumenCard extends HTMLElement {
     (floor ? [floor] : floors).forEach((f) => f.rooms.forEach((r) => { onCount += Object.keys(r.kinds).filter((k) => k !== 'alert').length ? 1 : 0; }));
 
     const mood = this._mood(sky, wx);
-    const wxHtml = wx ? `<div class="wx glass" role="status">${esc(WX_NAMES[wx.state] || wx.state)}${mood.windy && !['windy', 'windy-variant'].includes(wx.state) ? ' &amp; windy' : ''}${wx.attributes.temperature != null ? `<span class="t">${esc(Math.round(wx.attributes.temperature))}°</span>` : ''}</div>` : '';
+    const wxHtml = wx ? `<div class="wx glass" role="status"><span class="wl">${esc(WX_NAMES[wx.state] || wx.state)}${mood.windy && !['windy', 'windy-variant'].includes(wx.state) ? ' &amp; windy' : ''}</span>${wx.attributes.temperature != null ? `<span class="t">${esc(Math.round(wx.attributes.temperature))}°</span>` : ''}</div>` : '';
 
     let body;
     if (!floors.length) {
@@ -1063,7 +1067,7 @@ class LumenCard extends HTMLElement {
       ? `<div class="smwrap">${this._smallHtml(floors, wx)}</div>${panel}`
       : `
         <div class="top">
-          <div class="brand glass"><b>Lumen</b><span>${esc(time)} · ${esc(sky.name)}${mode === 'phone' ? '' : ' · ' + esc(mood.season)}</span></div>
+          <div class="brand glass"><b>Lumen</b><span>${esc(time)}${mode === 'phone' ? '' : ' · ' + esc(sky.name) + ' · ' + esc(mood.season)}</span></div>
           <div class="topr">${v.energy ? '' : this._energyPill(mode)}${wxHtml}${this._config.settings === false ? '' : `<button class="setbtn" data-act="settings" aria-label="Settings and help">${svg('gear')}</button>`}</div>
         </div>
         ${rail}
