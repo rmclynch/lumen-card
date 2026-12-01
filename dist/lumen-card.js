@@ -11,7 +11,7 @@
  * in a panel view.
  */
 
-const LUMEN_VERSION = '0.7.0';
+const LUMEN_VERSION = '0.7.1-beta.1';
 
 const LUMEN_STYLE = `
 :host{display:block;height:100%;--lumen-font:Inter,'Segoe UI',Roboto,system-ui,sans-serif;--lumen-head:'Space Grotesk',Inter,'Segoe UI',system-ui,sans-serif}
@@ -342,11 +342,11 @@ nav.rail{padding-top:12px}
 `;
 
 const SKIES = {
-  dawn:      { bg: 'linear-gradient(180deg,#3b3a6e 0%,#b9799a 55%,#f6c3a4 100%)', sun: 'radial-gradient(circle at 0% 85%,rgba(255,214,170,.75) 0%,rgba(255,214,170,0) 45%)', name: 'Dawn' },
-  morning:   { bg: 'linear-gradient(180deg,#4f86c6 0%,#8fb9e3 60%,#e6eef7 100%)', sun: 'radial-gradient(circle at 20% 10%,rgba(255,250,225,.8) 0%,rgba(255,250,225,0) 40%)', name: 'Morning' },
-  midday:    { bg: 'linear-gradient(180deg,#3f8fd8 0%,#8cc4ef 60%,#eaf5fd 100%)', sun: 'radial-gradient(circle at 50% -10%,rgba(255,255,240,.9) 0%,rgba(255,255,240,0) 45%)', name: 'Midday' },
+  dawn:      { bg: 'linear-gradient(180deg,#7d8fb8 0%,#f2c9a0 60%,#fff1dc 100%)', sun: 'radial-gradient(circle at 0% 85%,rgba(255,214,170,.75) 0%,rgba(255,214,170,0) 45%)', name: 'Dawn' },
+  morning:   { bg: 'linear-gradient(180deg,#7aa6d6 0%,#cfe0ee 60%,#fbf3e4 100%)', sun: 'radial-gradient(circle at 20% 10%,rgba(255,250,225,.8) 0%,rgba(255,250,225,0) 40%)', name: 'Morning' },
+  midday:    { bg: 'linear-gradient(180deg,#2a7fd4 0%,#5fb0ec 60%,#a9d8f7 100%)', sun: 'radial-gradient(circle at 50% -10%,rgba(255,255,240,.9) 0%,rgba(255,255,240,0) 45%)', name: 'Midday' },
   afternoon: { bg: 'linear-gradient(180deg,#3d7fc4 0%,#9cb9dc 60%,#f3e6d4 100%)', sun: 'radial-gradient(circle at 80% 15%,rgba(255,240,210,.8) 0%,rgba(255,240,210,0) 42%)', name: 'Afternoon' },
-  sunset:    { bg: 'linear-gradient(180deg,#24264f 0%,#7a3f6b 45%,#d8645e 75%,#f3a65a 100%)', sun: 'radial-gradient(circle at 100% 88%,rgba(255,190,110,.8) 0%,rgba(255,190,110,0) 45%)', name: 'Sunset' },
+  sunset:    { bg: 'linear-gradient(180deg,#4a3a5e 0%,#d98a4a 60%,#f6d08a 100%)', sun: 'radial-gradient(circle at 100% 88%,rgba(255,190,110,.8) 0%,rgba(255,190,110,0) 45%)', name: 'Sunset' },
   night:     { bg: 'linear-gradient(180deg,#070a1f 0%,#121a3d 60%,#1d2a55 100%)', sun: 'radial-gradient(circle at 82% 14%,rgba(210,220,255,.35) 0%,rgba(210,220,255,0) 30%)', name: 'Night' }
 };
 
