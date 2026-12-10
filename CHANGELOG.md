@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.1
+
+- New sky colours: pale gold dawn, warm haze morning, deep clear midday and amber dusk sunset. Night is unchanged.
+- Fixes the top bar on phones: long weather like "Cloudy & windy" no longer pushes the pills under the buttons.
+
 ## 0.7.0
 
 - New **Energy** view for solar and home batteries: sun, battery, house and grid, with moving dots showing which way the power flows. Opens from an **Energy** button on the rail, or the small sun at the top of big screens.

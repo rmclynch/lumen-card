@@ -11,7 +11,7 @@
  * in a panel view.
  */
 
-const LUMEN_VERSION = '0.7.0';
+const LUMEN_VERSION = '0.7.1';
 
 const LUMEN_STYLE = `
 :host{display:block;height:100%;--lumen-font:Inter,'Segoe UI',Roboto,system-ui,sans-serif;--lumen-head:'Space Grotesk',Inter,'Segoe UI',system-ui,sans-serif}
@@ -39,7 +39,7 @@ const LUMEN_STYLE = `
 .calm .fxs *,.calm .badge svg{animation:none !important}
 .calm .fxp{display:none}
 .glass{-webkit-backdrop-filter:blur(14px) saturate(1.15);backdrop-filter:blur(14px) saturate(1.15)}
-.topr{display:flex;align-items:center;gap:10px}
+.topr{display:flex;align-items:center;gap:10px;min-width:0;flex:0 1 auto}
 .setbtn{width:40px;height:40px;border-radius:999px;border:0;background:transparent;color:rgba(244,241,255,0.55);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
 .setbtn svg{width:20px;height:20px}
 .setbtn:hover,.setbtn:focus-visible{color:#f4f1ff;background:rgba(255,255,255,0.1)}
@@ -63,11 +63,15 @@ const LUMEN_STYLE = `
 .help td.n{color:#a9a3c6}
 .help th.cur,.help td.cur{background:rgba(255,210,154,0.1)}
 .top{position:absolute;left:24px;right:24px;top:20px;display:flex;justify-content:space-between;align-items:center;gap:12px;z-index:5}
-.brand{display:flex;align-items:baseline;gap:14px;padding:10px 22px;border-radius:999px;background:rgba(12,14,38,0.68)}
+.brand{display:flex;align-items:baseline;gap:14px;flex:none;padding:10px 22px;border-radius:999px;background:rgba(12,14,38,0.68)}
 .brand b{font-family:var(--lumen-head);font-size:24px;font-weight:700;letter-spacing:.5px}
-.brand span{font-size:14px;color:#d6d2ea}
+.brand b{flex:none}
+.brand span{font-size:14px;color:#d6d2ea;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .wx{display:flex;align-items:center;gap:10px;padding:9px 18px;border-radius:999px;background:rgba(12,14,38,0.68);font-size:14px;font-weight:600}
-.wx .t{font-family:var(--lumen-head);font-size:18px;color:#ffd29a}
+.wx .t{font-family:var(--lumen-head);font-size:18px;color:#ffd29a;flex:none}
+.wx{min-width:0;flex:0 3 auto}
+.wx .wl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.topr .setbtn{flex:none}
 .stagewrap{position:absolute;left:112px;right:104px;top:80px;bottom:16px;display:flex;flex-direction:column;gap:12px;z-index:2}
 .card{position:relative;flex:1 1 auto;min-height:0;border-radius:28px;background:rgba(14,16,40,0.72);border:1px solid rgba(255,255,255,0.18);-webkit-backdrop-filter:blur(14px) saturate(1.15);backdrop-filter:blur(14px) saturate(1.15);padding:16px 22px 12px;display:flex;flex-direction:column}
 .cardhead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
@@ -342,11 +346,11 @@ nav.rail{padding-top:12px}
 `;
 
 const SKIES = {
-  dawn:      { bg: 'linear-gradient(180deg,#3b3a6e 0%,#b9799a 55%,#f6c3a4 100%)', sun: 'radial-gradient(circle at 0% 85%,rgba(255,214,170,.75) 0%,rgba(255,214,170,0) 45%)', name: 'Dawn' },
-  morning:   { bg: 'linear-gradient(180deg,#4f86c6 0%,#8fb9e3 60%,#e6eef7 100%)', sun: 'radial-gradient(circle at 20% 10%,rgba(255,250,225,.8) 0%,rgba(255,250,225,0) 40%)', name: 'Morning' },
-  midday:    { bg: 'linear-gradient(180deg,#3f8fd8 0%,#8cc4ef 60%,#eaf5fd 100%)', sun: 'radial-gradient(circle at 50% -10%,rgba(255,255,240,.9) 0%,rgba(255,255,240,0) 45%)', name: 'Midday' },
+  dawn:      { bg: 'linear-gradient(180deg,#7d8fb8 0%,#f2c9a0 60%,#fff1dc 100%)', sun: 'radial-gradient(circle at 0% 85%,rgba(255,214,170,.75) 0%,rgba(255,214,170,0) 45%)', name: 'Dawn' },
+  morning:   { bg: 'linear-gradient(180deg,#7aa6d6 0%,#cfe0ee 60%,#fbf3e4 100%)', sun: 'radial-gradient(circle at 20% 10%,rgba(255,250,225,.8) 0%,rgba(255,250,225,0) 40%)', name: 'Morning' },
+  midday:    { bg: 'linear-gradient(180deg,#2a7fd4 0%,#5fb0ec 60%,#a9d8f7 100%)', sun: 'radial-gradient(circle at 50% -10%,rgba(255,255,240,.9) 0%,rgba(255,255,240,0) 45%)', name: 'Midday' },
   afternoon: { bg: 'linear-gradient(180deg,#3d7fc4 0%,#9cb9dc 60%,#f3e6d4 100%)', sun: 'radial-gradient(circle at 80% 15%,rgba(255,240,210,.8) 0%,rgba(255,240,210,0) 42%)', name: 'Afternoon' },
-  sunset:    { bg: 'linear-gradient(180deg,#24264f 0%,#7a3f6b 45%,#d8645e 75%,#f3a65a 100%)', sun: 'radial-gradient(circle at 100% 88%,rgba(255,190,110,.8) 0%,rgba(255,190,110,0) 45%)', name: 'Sunset' },
+  sunset:    { bg: 'linear-gradient(180deg,#4a3a5e 0%,#d98a4a 60%,#f6d08a 100%)', sun: 'radial-gradient(circle at 100% 88%,rgba(255,190,110,.8) 0%,rgba(255,190,110,0) 45%)', name: 'Sunset' },
   night:     { bg: 'linear-gradient(180deg,#070a1f 0%,#121a3d 60%,#1d2a55 100%)', sun: 'radial-gradient(circle at 82% 14%,rgba(210,220,255,.35) 0%,rgba(210,220,255,0) 30%)', name: 'Night' }
 };
 
@@ -1011,7 +1015,7 @@ class LumenCard extends HTMLElement {
     (floor ? [floor] : floors).forEach((f) => f.rooms.forEach((r) => { onCount += Object.keys(r.kinds).filter((k) => k !== 'alert').length ? 1 : 0; }));
 
     const mood = this._mood(sky, wx);
-    const wxHtml = wx ? `<div class="wx glass" role="status">${esc(WX_NAMES[wx.state] || wx.state)}${mood.windy && !['windy', 'windy-variant'].includes(wx.state) ? ' &amp; windy' : ''}${wx.attributes.temperature != null ? `<span class="t">${esc(Math.round(wx.attributes.temperature))}°</span>` : ''}</div>` : '';
+    const wxHtml = wx ? `<div class="wx glass" role="status"><span class="wl">${esc(WX_NAMES[wx.state] || wx.state)}${mood.windy && !['windy', 'windy-variant'].includes(wx.state) ? ' &amp; windy' : ''}</span>${wx.attributes.temperature != null ? `<span class="t">${esc(Math.round(wx.attributes.temperature))}°</span>` : ''}</div>` : '';
 
     let body;
     if (!floors.length) {
@@ -1063,7 +1067,7 @@ class LumenCard extends HTMLElement {
       ? `<div class="smwrap">${this._smallHtml(floors, wx)}</div>${panel}`
       : `
         <div class="top">
-          <div class="brand glass"><b>Lumen</b><span>${esc(time)} · ${esc(sky.name)}${mode === 'phone' ? '' : ' · ' + esc(mood.season)}</span></div>
+          <div class="brand glass"><b>Lumen</b><span>${esc(time)}${mode === 'phone' ? '' : ' · ' + esc(sky.name) + ' · ' + esc(mood.season)}</span></div>
           <div class="topr">${v.energy ? '' : this._energyPill(mode)}${wxHtml}${this._config.settings === false ? '' : `<button class="setbtn" data-act="settings" aria-label="Settings and help">${svg('gear')}</button>`}</div>
         </div>
         ${rail}
